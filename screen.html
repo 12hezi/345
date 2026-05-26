@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>廉洁大屏</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:微软雅黑}
+  body{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(140deg,#f0f8f3,#e4f1eb);}
+  .title{font-size:44px;color:#20603f;margin-bottom:30px}
+  .name{font-size:120px;font-weight:bold;color:#16472e}
+</style>
+</head>
+<body>
+  <div class="title">廉洁承诺签名公示</div>
+  <div class="name" id="show">静待签名</div>
+
+<script>
+const KEY = "LIANJIE_DATA";
+let last = "";
+
+function refresh() {
+  try {
+    let raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    let data = JSON.parse(raw);
+    let now = data.name + "_" + data.time;
+    if (now !== last) {
+      last = now;
+      document.getElementById("show").innerText = data.name;
+    }
+  } catch (e) {}
+}
+
+setInterval(refresh, 1000);
+refresh();
+</script>
+</body>
+</html>
